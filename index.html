@@ -11,8 +11,8 @@
     <meta property="og:description" content="Web and mobile developer in Addis Ababa building with React, Next.js and Flutter.">
     <meta property="og:type" content="website">
     <meta property="og:image" content="Images/home_preview.png">
-    <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f1ece2" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#14110e" media="(prefers-color-scheme: dark)">
 
     <script>
         (function () {
@@ -30,7 +30,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..500&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -86,18 +86,31 @@
     </header>
 
     <main id="main">
-        <!-- Hero -->
-        <section id="home" class="hero" aria-labelledby="hero-title">
-            <div class="container hero-grid">
-                <div class="hero-text">
-                    <p class="eyebrow">Bilata Wodisha · Front-end web and mobile developer</p>
-                    <h1 id="hero-title">I build web and mobile apps with React and Flutter</h1>
-                    <p class="hero-lead">
-                        Computer Science graduate from HiLCoE School of Technology, based in Addis Ababa.
+        <!-- Hero, set like a magazine cover -->
+        <section id="home" class="cover" aria-labelledby="hero-title">
+            <div class="container cover-inner">
+                <div class="cover-masthead">
+                    <span>Portfolio · Web and mobile developer</span>
+                    <span class="cover-place">Addis Ababa, Ethiopia</span>
+                    <span class="dateline">
+                        <time id="gregDate"></time><span class="dateline-eth" id="ethDate" title="Date in the Ethiopian calendar"></span>
+                    </span>
+                </div>
+
+                <h1 id="hero-title" class="cover-name"><span>Bilata</span> <span>Wodisha</span></h1>
+
+                <figure class="cover-portrait">
+                    <img src="profile2.png" alt="Portrait of Bilata Wodisha" width="1752" height="2336" fetchpriority="high" decoding="async">
+                </figure>
+
+                <div class="cover-copy">
+                    <p class="cover-title">I build web and mobile apps for local needs in Addis Ababa</p>
+                    <p class="cover-lead">
+                        React and Flutter developer, Computer Science graduate of HiLCoE School of Technology.
                         Recent work includes a freelancing marketplace, a clinic management system and a
                         local delivery platform.
                     </p>
-                    <div class="hero-actions">
+                    <div class="cover-actions">
                         <a href="#projects" class="btn btn-primary">
                             View projects
                             <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
@@ -106,170 +119,137 @@
                     </div>
                 </div>
 
-                <div class="hero-visual">
-                    <figure class="portrait">
-                        <img src="profile.jpg" alt="Portrait of Bilata Wodisha" width="600" height="600" loading="eager" decoding="async">
-                    </figure>
-
-                    <!-- AddisLancers job feed, drawn in code -->
-                    <div class="phone" role="img" aria-label="The AddisLancers app showing a list of open freelance jobs">
-                        <div class="phone-screen" aria-hidden="true">
-                            <div class="app-status">
-                                <span>9:41</span>
-                                <span class="app-status-icons"><i></i><i></i><i></i></span>
-                            </div>
-                            <div class="app-head">
-                                <span class="app-brand">
-                                    <svg viewBox="0 0 24 24" class="app-mark"><rect x="3.5" y="3.5" width="17" height="17" rx="1" transform="rotate(-6 12 12)"/><path d="M12 7.5 16 15H8z"/><path d="M9.5 12.5h7"/></svg>
-                                    AddisLancers
-                                </span>
-                                <span class="app-bell"><svg class="icon"><use href="#i-bell"/></svg><b></b></span>
-                            </div>
-                            <div class="app-search">
-                                <svg class="icon"><use href="#i-search"/></svg>
-                                Search jobs
-                            </div>
-                            <div class="app-chips">
-                                <span class="is-active">All</span>
-                                <span>Design</span>
-                                <span>Development</span>
-                            </div>
-                            <p class="app-section">Open jobs near Addis Ababa</p>
-                            <ul class="app-jobs">
-                                <li>
-                                    <div class="job-top">
-                                        <span class="job-cat">Design</span>
-                                        <span class="job-time">2h ago</span>
-                                    </div>
-                                    <p class="job-title">Mobile app UI for a coffee exporter</p>
-                                    <div class="job-bottom">
-                                        <span class="job-pay">ETB 18,000</span>
-                                        <span class="job-meta">6 proposals</span>
-                                    </div>
-                                </li>
-                                <li>
-                                    <div class="job-top">
-                                        <span class="job-cat">Development</span>
-                                        <span class="job-time">5h ago</span>
-                                    </div>
-                                    <p class="job-title">React dashboard for a private clinic</p>
-                                    <div class="job-bottom">
-                                        <span class="job-pay">ETB 25,000</span>
-                                        <span class="job-meta">11 proposals</span>
-                                    </div>
-                                </li>
-                                <li>
-                                    <div class="job-top">
-                                        <span class="job-cat">Writing</span>
-                                        <span class="job-time">1d ago</span>
-                                    </div>
-                                    <p class="job-title">Amharic product descriptions</p>
-                                    <div class="job-bottom">
-                                        <span class="job-pay">ETB 4,500</span>
-                                        <span class="job-meta">3 proposals</span>
-                                    </div>
-                                </li>
-                            </ul>
-                            <div class="app-tabs">
-                                <span class="is-active"><svg class="icon"><use href="#i-briefcase"/></svg>Jobs</span>
-                                <span><svg class="icon"><use href="#i-message"/></svg>Messages</span>
-                                <span><svg class="icon"><use href="#i-plus"/></svg>Post</span>
-                                <span><svg class="icon"><use href="#i-user"/></svg>Profile</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <nav class="cover-lines" aria-label="Selected work">
+                    <p class="cover-lines-label">Selected work</p>
+                    <ol>
+                        <li>
+                            <a href="#work-addislancers">
+                                <span class="cl-no">01</span>
+                                <span class="cl-name">AddisLancers</span>
+                                <span class="cl-desc">Freelancing marketplace for Ethiopia</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#work-hmis">
+                                <span class="cl-no">02</span>
+                                <span class="cl-name">HMIS</span>
+                                <span class="cl-desc">Clinic management for private clinics</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#work-delivery">
+                                <span class="cl-no">03</span>
+                                <span class="cl-name">On-demand delivery</span>
+                                <span class="cl-desc">Apps for customers, riders and shops</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#work-telebirr">
+                                <span class="cl-no">04</span>
+                                <span class="cl-name">Payment verifier</span>
+                                <span class="cl-desc">Checks for telebirr payments</span>
+                            </a>
+                        </li>
+                    </ol>
+                </nav>
             </div>
         </section>
 
         <!-- About -->
         <section id="about" class="section" aria-labelledby="about-title">
-            <div class="container">
+            <div class="container grid">
                 <header class="section-head reveal">
+                    <span class="section-no">01</span>
                     <h2 id="about-title">About</h2>
                 </header>
-                <div class="about-grid">
-                    <div class="about-text reveal">
-                        <p class="about-lead">
-                            I'm a developer from Addis Ababa building software for local needs: a marketplace
-                            for freelancers, tools for private clinics and a delivery platform for local shops.
-                        </p>
-                        <p>
-                            I studied Computer Science at HiLCoE School of Technology and graduated in 2025.
-                            On the web I work with React and Next.js, using hooks, Context and Redux for state.
-                            On mobile I build with Flutter, Dart and Firebase.
-                        </p>
-                        <p>
-                            I care about clean, readable code and interfaces that are easy to use. When I'm not
-                            shipping a project, I'm usually learning the next part of the stack it needs.
-                        </p>
-                        <dl class="stats">
-                            <div class="stat">
-                                <dt>Years writing code</dt>
-                                <dd><span class="stat-number" data-target="4">4</span>+</dd>
-                            </div>
-                            <div class="stat">
-                                <dt>Tools and languages</dt>
-                                <dd><span class="stat-number" data-target="20">20</span>+</dd>
-                            </div>
-                            <div class="stat">
-                                <dt>Featured projects</dt>
-                                <dd><span class="stat-number" data-target="5">5</span></dd>
-                            </div>
-                        </dl>
-                    </div>
 
-                    <dl class="facts reveal">
-                        <div class="fact">
-                            <dt>Based in</dt>
-                            <dd>Addis Ababa, Ethiopia</dd>
-                        </div>
-                        <div class="fact">
-                            <dt>Education</dt>
-                            <dd>BSc Computer Science<br><span class="muted">HiLCoE School of Technology</span></dd>
-                        </div>
-                        <div class="fact">
-                            <dt>Graduated</dt>
-                            <dd class="mono">2025</dd>
-                        </div>
-                        <div class="fact">
-                            <dt>Focus</dt>
-                            <dd>React, Next.js and Flutter</dd>
-                        </div>
-                    </dl>
+                <p class="about-lead reveal">
+                    I'm a developer from Addis Ababa building software for local needs: a marketplace
+                    for freelancers, tools for private clinics and a delivery platform for local shops.
+                </p>
+
+                <div class="about-text reveal">
+                    <p>
+                        I studied Computer Science at HiLCoE School of Technology and graduated in 2025.
+                        On the web I work with React and Next.js, using hooks, Context and Redux for state.
+                        On mobile I build with Flutter, Dart and Firebase.
+                    </p>
+                    <p>
+                        I care about clean, readable code and interfaces that are easy to use. When I'm not
+                        shipping a project, I'm usually learning the next part of the stack it needs.
+                    </p>
                 </div>
+
+                <dl class="facts reveal">
+                    <div class="fact">
+                        <dt>Based in</dt>
+                        <dd>Addis Ababa, Ethiopia</dd>
+                    </div>
+                    <div class="fact">
+                        <dt>Education</dt>
+                        <dd>BSc Computer Science<br><span class="muted">HiLCoE School of Technology</span></dd>
+                    </div>
+                    <div class="fact">
+                        <dt>Graduated</dt>
+                        <dd class="mono">2025</dd>
+                    </div>
+                    <div class="fact">
+                        <dt>Focus</dt>
+                        <dd>React, Next.js and Flutter</dd>
+                    </div>
+                </dl>
+
+                <dl class="stats reveal">
+                    <div class="stat">
+                        <dt>Years writing code</dt>
+                        <dd><span class="stat-number" data-target="4">4</span>+</dd>
+                    </div>
+                    <div class="stat">
+                        <dt>Tools and languages</dt>
+                        <dd><span class="stat-number" data-target="20">20</span>+</dd>
+                    </div>
+                    <div class="stat">
+                        <dt>Featured projects</dt>
+                        <dd><span class="stat-number" data-target="5">5</span></dd>
+                    </div>
+                </dl>
             </div>
         </section>
 
         <!-- Skills -->
         <section id="skills" class="section" aria-labelledby="skills-title">
-            <div class="container">
+            <div class="container grid">
                 <header class="section-head reveal">
+                    <span class="section-no">02</span>
                     <h2 id="skills-title">Skills</h2>
                     <p class="section-lead">The tools I use day to day</p>
                 </header>
                 <dl class="skills reveal">
                     <div class="skill-row">
+                        <span class="skill-count" aria-hidden="true">08</span>
                         <dt>Web</dt>
-                        <dd>
+                        <dd class="tags">
                             <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">Redux</span><span class="tag">Tailwind CSS</span>
                         </dd>
                     </div>
                     <div class="skill-row">
+                        <span class="skill-count" aria-hidden="true">04</span>
                         <dt>Mobile</dt>
-                        <dd>
+                        <dd class="tags">
                             <span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Android</span><span class="tag">iOS</span>
                         </dd>
                     </div>
                     <div class="skill-row">
+                        <span class="skill-count" aria-hidden="true">07</span>
                         <dt>Backend and data</dt>
-                        <dd>
+                        <dd class="tags">
                             <span class="tag">Firebase</span><span class="tag">Node.js</span><span class="tag">NestJS</span><span class="tag">REST APIs</span><span class="tag">PostgreSQL</span><span class="tag">MySQL</span><span class="tag">MongoDB</span>
                         </dd>
                     </div>
                     <div class="skill-row">
+                        <span class="skill-count" aria-hidden="true">05</span>
                         <dt>Tools and design</dt>
-                        <dd>
+                        <dd class="tags">
                             <span class="tag">Git and GitHub</span><span class="tag">Docker</span><span class="tag">VS Code</span><span class="tag">Postman</span><span class="tag">Figma</span>
                         </dd>
                     </div>
@@ -279,27 +259,95 @@
 
         <!-- Projects -->
         <section id="projects" class="section" aria-labelledby="projects-title">
-            <div class="container">
+            <div class="container grid">
                 <header class="section-head reveal">
+                    <span class="section-no">03</span>
                     <h2 id="projects-title">Projects</h2>
                     <p class="section-lead">Apps I've designed and built, from the interface to the API</p>
                 </header>
 
-                <article class="feature reveal">
-                    <div class="feature-media">
-                        <img src="Images/addislancerApp.png" alt="AddisLancers logo" decoding="async">
+                <article class="feature reveal" id="work-addislancers">
+                    <!-- AddisLancers job feed, drawn in code -->
+                    <div class="feature-plate">
+                        <div class="phone" role="img" aria-label="The AddisLancers app showing a list of open freelance jobs">
+                            <div class="phone-screen" aria-hidden="true">
+                                <div class="app-status">
+                                    <span>9:41</span>
+                                    <span class="app-status-icons"><i></i><i></i><i></i></span>
+                                </div>
+                                <div class="app-head">
+                                    <span class="app-brand">
+                                        <svg viewBox="0 0 24 24" class="app-mark"><rect x="3.5" y="3.5" width="17" height="17" rx="1" transform="rotate(-6 12 12)"/><path d="M12 7.5 16 15H8z"/><path d="M9.5 12.5h7"/></svg>
+                                        AddisLancers
+                                    </span>
+                                    <span class="app-bell"><svg class="icon"><use href="#i-bell"/></svg><b></b></span>
+                                </div>
+                                <div class="app-search">
+                                    <svg class="icon"><use href="#i-search"/></svg>
+                                    Search jobs
+                                </div>
+                                <div class="app-chips">
+                                    <span class="is-active">All</span>
+                                    <span>Design</span>
+                                    <span>Development</span>
+                                </div>
+                                <p class="app-section">Open jobs near Addis Ababa</p>
+                                <ul class="app-jobs">
+                                    <li>
+                                        <div class="job-top">
+                                            <span class="job-cat">Design</span>
+                                            <span class="job-time">2h ago</span>
+                                        </div>
+                                        <p class="job-title">Mobile app UI for a coffee exporter</p>
+                                        <div class="job-bottom">
+                                            <span class="job-pay">ETB 18,000</span>
+                                            <span class="job-meta">6 proposals</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="job-top">
+                                            <span class="job-cat">Development</span>
+                                            <span class="job-time">5h ago</span>
+                                        </div>
+                                        <p class="job-title">React dashboard for a private clinic</p>
+                                        <div class="job-bottom">
+                                            <span class="job-pay">ETB 25,000</span>
+                                            <span class="job-meta">11 proposals</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="job-top">
+                                            <span class="job-cat">Writing</span>
+                                            <span class="job-time">1d ago</span>
+                                        </div>
+                                        <p class="job-title">Amharic product descriptions</p>
+                                        <div class="job-bottom">
+                                            <span class="job-pay">ETB 4,500</span>
+                                            <span class="job-meta">3 proposals</span>
+                                        </div>
+                                    </li>
+                                </ul>
+                                <div class="app-tabs">
+                                    <span class="is-active"><svg class="icon"><use href="#i-briefcase"/></svg>Jobs</span>
+                                    <span><svg class="icon"><use href="#i-message"/></svg>Messages</span>
+                                    <span><svg class="icon"><use href="#i-plus"/></svg>Post</span>
+                                    <span><svg class="icon"><use href="#i-user"/></svg>Profile</span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
+
                     <div class="feature-body">
-                        <p class="kicker">Mobile app · Public repo</p>
+                        <p class="kicker"><span class="kicker-no">01</span> Mobile app · Public repo</p>
                         <h3>AddisLancers</h3>
                         <p>
                             A freelancing marketplace for Ethiopia, built with Flutter and Firebase. Clients post jobs,
                             freelancers browse listings and apply, and both sides talk through real-time messaging.
                             Includes user authentication and an application system.
                         </p>
-                        <div class="tags">
+                        <p class="tags">
                             <span class="tag">Flutter</span><span class="tag">Firebase</span><span class="tag">Dart</span>
-                        </div>
+                        </p>
                         <a class="text-link" href="https://github.com/billataWo/addislancers_app" target="_blank" rel="noopener noreferrer">
                             View code on GitHub
                             <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
@@ -307,78 +355,82 @@
                     </div>
                 </article>
 
-                <ul class="project-list">
-                    <li class="project reveal">
+                <ol class="project-list">
+                    <li class="project reveal" id="work-hmis">
+                        <span class="project-no">02</span>
                         <div class="project-name">
                             <h3>HMIS</h3>
                             <p>Clinic management system</p>
                         </div>
                         <div class="project-body">
                             <p>Multi-tenant clinic management system for Ethiopian private clinics, with a Next.js web app on a NestJS API and PostgreSQL.</p>
-                            <div class="tags">
+                            <p class="tags">
                                 <span class="tag">Next.js</span><span class="tag">NestJS</span><span class="tag">TypeScript</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span>
-                            </div>
+                            </p>
+                            <p class="project-meta"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Private repo</p>
                         </div>
-                        <p class="project-meta"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Private repo</p>
                     </li>
-                    <li class="project reveal">
+                    <li class="project reveal" id="work-delivery">
+                        <span class="project-no">03</span>
                         <div class="project-name">
                             <h3>On-demand delivery</h3>
                             <p>Local commerce platform</p>
                         </div>
                         <div class="project-body">
                             <p>Local commerce and on-demand delivery. Flutter apps for customers and riders, Next.js dashboards for businesses and admins, and a shared NestJS API.</p>
-                            <div class="tags">
+                            <p class="tags">
                                 <span class="tag">Flutter</span><span class="tag">Next.js</span><span class="tag">NestJS</span><span class="tag">TypeScript</span><span class="tag">Docker</span>
-                            </div>
+                            </p>
+                            <p class="project-meta"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Private repo</p>
                         </div>
-                        <p class="project-meta"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Private repo</p>
                     </li>
-                    <li class="project reveal">
+                    <li class="project reveal" id="work-telebirr">
+                        <span class="project-no">04</span>
                         <div class="project-name">
                             <h3>Payment verifier</h3>
                             <p>telebirr payments</p>
                         </div>
                         <div class="project-body">
                             <p>A tool for verifying telebirr payments, Ethiopia's mobile money service.</p>
+                            <p class="project-meta"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Private repo</p>
                         </div>
-                        <p class="project-meta"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Private repo</p>
                     </li>
-                    <li class="project reveal">
+                    <li class="project reveal" id="work-portfolio">
+                        <span class="project-no">05</span>
                         <div class="project-name">
                             <h3>This portfolio</h3>
                             <p>Personal website</p>
                         </div>
                         <div class="project-body">
                             <p>Hand-written HTML, CSS and JavaScript with light and dark themes, no framework and no build step.</p>
-                            <div class="tags">
+                            <p class="tags">
                                 <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
-                            </div>
+                            </p>
+                            <a class="project-meta text-link" href="https://github.com/billataWo/My-portfolio-site" target="_blank" rel="noopener noreferrer">
+                                GitHub
+                                <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                            </a>
                         </div>
-                        <a class="project-meta text-link" href="https://github.com/billataWo/My-portfolio-site" target="_blank" rel="noopener noreferrer">
-                            GitHub
-                            <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
-                        </a>
                     </li>
-                </ul>
+                </ol>
             </div>
         </section>
 
         <!-- Contact -->
         <section id="contact" class="section" aria-labelledby="contact-title">
-            <div class="container contact-grid">
-                <div class="contact-info reveal">
+            <div class="container grid">
+                <header class="section-head reveal">
+                    <span class="section-no">04</span>
                     <h2 id="contact-title">Contact</h2>
-                    <p class="section-lead">
+                </header>
+
+                <div class="contact-info reveal">
+                    <p class="contact-lead">
                         I'm open to new opportunities and projects. Tell me what you're working on and
                         I'll get back to you.
                     </p>
+                    <a class="contact-email" href="mailto:billi2k11@gmail.com">billi2k11@gmail.com</a>
                     <ul class="contact-list">
-                        <li>
-                            <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
-                            <span class="contact-label">Email</span>
-                            <a href="mailto:12mastwal@gmail.com">12mastwal@gmail.com</a>
-                        </li>
                         <li>
                             <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
                             <span class="contact-label">Phone</span>
@@ -433,6 +485,7 @@
     <footer class="footer">
         <div class="container footer-inner">
             <p>&copy; <span id="year">2026</span> Bilata Wodisha · Addis Ababa</p>
+            <p class="footer-colophon">Set in Fraunces, Instrument Sans and JetBrains Mono</p>
             <div class="footer-links">
                 <a href="https://github.com/billataWo" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                     <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
@@ -440,7 +493,7 @@
                 <a href="https://www.linkedin.com/in/bilata-wodisha-3b5a37143/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                     <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
                 </a>
-                <a href="mailto:12mastwal@gmail.com" aria-label="Email">
+                <a href="mailto:billi2k11@gmail.com" aria-label="Email">
                     <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
                 </a>
             </div>

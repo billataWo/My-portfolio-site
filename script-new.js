@@ -3,7 +3,7 @@
 
     var root = document.documentElement;
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var EMAIL = '12mastwal@gmail.com';
+    var EMAIL = 'billi2k11@gmail.com';
 
     /* Theme -------------------------------------------------------------- */
     var themeToggle = document.getElementById('themeToggle');
@@ -44,6 +44,50 @@
 
         tick();
         setInterval(tick, 15000);
+    }
+
+    /* Cover dateline: today in the Gregorian and Ethiopian calendars ------ */
+    var gregEl = document.getElementById('gregDate');
+    var ethEl = document.getElementById('ethDate');
+
+    var ETH_MONTHS = ['Meskerem', 'Tikimt', 'Hidar', 'Tahsas', 'Tir', 'Yekatit', 'Megabit',
+        'Miyazya', 'Ginbot', 'Sene', 'Hamle', 'Nehase', 'Pagume'];
+
+    // Gregorian date to Julian day number
+    function toJdn(y, m, d) {
+        var a = Math.floor((14 - m) / 12);
+        var yy = y + 4800 - a;
+        var mm = m + 12 * a - 3;
+        return d + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4) -
+            Math.floor(yy / 100) + Math.floor(yy / 400) - 32045;
+    }
+
+    // Julian day number to the Ethiopian calendar (13 months: 12 of 30 days, Pagume of 5 or 6)
+    function toEthiopian(jdn) {
+        var EPOCH = 1723856;
+        var r = (jdn - EPOCH) % 1461;
+        var n = (r % 365) + 365 * Math.floor(r / 1460);
+        return {
+            year: 4 * Math.floor((jdn - EPOCH) / 1461) + Math.floor(r / 365) - Math.floor(r / 1460),
+            month: Math.floor(n / 30) + 1,
+            day: (n % 30) + 1
+        };
+    }
+
+    if (gregEl && ethEl && window.Intl && Intl.DateTimeFormat.prototype.formatToParts) {
+        var now = new Date();
+        var parts = {};
+        new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Africa/Addis_Ababa', year: 'numeric', month: 'numeric', day: 'numeric'
+        }).formatToParts(now).forEach(function (p) { parts[p.type] = parseInt(p.value, 10); });
+
+        var eth = toEthiopian(toJdn(parts.year, parts.month, parts.day));
+
+        gregEl.textContent = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Africa/Addis_Ababa', day: 'numeric', month: 'long', year: 'numeric'
+        }).format(now);
+        gregEl.setAttribute('datetime', parts.year + '-' + String(parts.month).padStart(2, '0') + '-' + String(parts.day).padStart(2, '0'));
+        ethEl.textContent = ETH_MONTHS[eth.month - 1] + ' ' + eth.day + ', ' + eth.year + ' EC';
     }
 
     /* Mobile menu -------------------------------------------------------- */

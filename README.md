@@ -30,6 +30,6 @@ Images/          Project and preview images
 
 ## Contact
 
-- Email: [12mastwal@gmail.com](mailto:12mastwal@gmail.com)
+- Email: [billi2k11@gmail.com](mailto:billi2k11@gmail.com)
 - LinkedIn: [Bilata Wodisha](https://www.linkedin.com/in/bilata-wodisha-3b5a37143/)
 - GitHub: [billataWo](https://github.com/billataWo)
