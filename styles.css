@@ -507,7 +507,7 @@ textarea {
     position: relative;
     z-index: 1;
     /* Taller than the space left under the name, so the figure runs past the fold */
-    min-height: clamp(640px, 108svh, 1080px);
+    min-height: clamp(760px, 130svh, 1300px);
     margin-top: calc(var(--name-size) * 0.5);
     pointer-events: none;
 }
@@ -1473,7 +1473,7 @@ a.project-meta {
     .cover-portrait {
         grid-row: auto;
         min-height: 0;
-        height: min(175vw, 860px);
+        height: min(205vw, 1000px);
         margin-top: calc(var(--name-size) * -0.42);
     }
 

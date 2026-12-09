@@ -15,7 +15,7 @@
         }
     }
 
-    applyTheme(root.getAttribute('data-theme') || 'light');
+    applyTheme(root.getAttribute('data-theme') || 'dark');
 
     if (themeToggle) {
         themeToggle.addEventListener('click', function () {

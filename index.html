@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,19 +11,20 @@
     <meta property="og:description" content="Web and mobile developer in Addis Ababa building with React, Next.js and Flutter.">
     <meta property="og:type" content="website">
     <meta property="og:image" content="Images/home_preview.png">
-    <meta name="theme-color" content="#f1ece2" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#14110e" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#14110e">
 
     <script>
         (function () {
             var root = document.documentElement;
             root.classList.add('js');
+            
             try {
                 var theme = localStorage.getItem('theme');
-                if (!theme) theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                if (theme !== 'light') theme = 'dark';
+
                 root.setAttribute('data-theme', theme);
             } catch (e) {
-                root.setAttribute('data-theme', 'light');
+                root.setAttribute('data-theme', 'dark');
             }
         })();
     </script>
@@ -73,7 +74,7 @@
                 <span class="nav-clock" aria-label="Local time in Addis Ababa">
                     Addis Ababa <time id="addisTime" class="nav-clock-time">--:--</time>
                 </span>
-                <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to dark theme">
+                <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to light theme">
                     <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
                     <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
                 </button>
