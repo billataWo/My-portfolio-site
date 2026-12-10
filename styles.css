@@ -571,9 +571,34 @@ textarea {
     z-index: 2;
     align-self: start;
     justify-self: end;
-    width: 100%;
+    width: auto;
+    min-width: 0;
     max-width: 320px;
+    /* Leaves room on the right for the tail of the underline */
+    margin-right: calc(var(--name-size) * 0.36);
     padding: 40px 0 64px;
+}
+
+/* Underline shaped like a 7: the bar runs under the name, the tail drops at its end.
+   Its geometry is set in script-new.js from the size of the name. */
+.cover-seven {
+    position: absolute;
+    left: 0;
+    top: calc(100% + 0.03em);
+    display: none;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.js .cover-seven {
+    display: block;
+}
+
+.cover-seven path {
+    fill: none;
+    stroke: currentColor;
+    stroke-linejoin: miter;
+    stroke-linecap: butt;
 }
 
 .cover-lines-label {
@@ -1371,16 +1396,107 @@ a.project-meta {
    Motion: one entrance for the cover, a quiet fade for sections
    -------------------------------------------------------------------------- */
 
-.js .cover-name,
-.js .cover-portrait,
+/* Cover intro, in three beats:
+   1. the letters of the name rise one by one from under their baseline
+   2. the name settles back from a slight zoom while the portrait rises in front of it
+   3. the copy and the work list fade in */
+
+.cover-word > span {
+    display: inline-block;
+}
+
+.js .cover-word {
+    /* Clips only the bottom edge, so letters appear from under the baseline */
+    clip-path: inset(-0.4em -0.2em 0 -0.2em);
+}
+
+.js .cover-word > span {
+    animation: letter-up 900ms var(--ease) both;
+    animation-delay: calc(var(--i) * 45ms + 100ms);
+}
+
+.js .cover-name {
+    transform-origin: 50% 100%;
+    animation: name-settle 1400ms var(--ease) 700ms both;
+}
+
+/* The portrait arrives large, centred on the face, and shrinks back into its place.
+   One continuous ease-in-out curve: it lingers while large, then glides in without a hitch. */
+.js .cover-portrait {
+    transform-origin: 44% 16%;
+    animation:
+        portrait-fade 700ms var(--ease) 900ms both,
+        portrait-zoom 2200ms cubic-bezier(0.65, 0, 0.25, 1) 900ms both;
+}
+
+/* Hold every part of the intro on its first frame until the portrait is decoded */
+.js .cover:not(.is-ready) .cover-word > span,
+.js .cover:not(.is-ready) .cover-name,
+.js .cover:not(.is-ready) .cover-portrait,
+.js .cover:not(.is-ready) .cover-copy,
+.js .cover:not(.is-ready) .cover-lines,
+.js .cover:not(.is-ready) .cover-seven path {
+    animation-play-state: paused;
+}
+
+/* The 7 is written in one stroke once the portrait has settled: bar left to right, then the tail */
+.js .cover-seven path {
+    stroke-dasharray: 1;
+    animation: seven-draw 1400ms cubic-bezier(0.65, 0, 0.35, 1) 2100ms both;
+}
+
+@keyframes seven-draw {
+    from {
+        stroke-dashoffset: 1;
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
 .js .cover-copy,
 .js .cover-lines {
     animation: rise var(--t-enter) var(--ease) both;
 }
 
-.js .cover-portrait { animation-delay: 60ms; }
-.js .cover-copy { animation-delay: 120ms; }
-.js .cover-lines { animation-delay: 180ms; }
+.js .cover-copy { animation-delay: 2200ms; }
+.js .cover-lines { animation-delay: 2280ms; }
+
+@keyframes letter-up {
+    from {
+        transform: translateY(1.05em);
+    }
+    to {
+        transform: none;
+    }
+}
+
+@keyframes name-settle {
+    from {
+        transform: scale(1.06);
+    }
+    to {
+        transform: none;
+    }
+}
+
+@keyframes portrait-fade {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes portrait-zoom {
+    from {
+        transform: scale(1.7);
+    }
+    to {
+        transform: none;
+    }
+}
 
 @keyframes rise {
     from {
@@ -1462,11 +1578,11 @@ a.project-meta {
         margin-top: 32px;
     }
 
-    .cover-name span:last-child {
+    .cover-word:last-child {
         align-self: flex-end;
     }
 
-    .cover-name span + span {
+    .cover-word + .cover-word {
         margin-top: 0.06em;
     }
 
@@ -1498,7 +1614,13 @@ a.project-meta {
         grid-row: auto;
         justify-self: stretch;
         max-width: none;
+        margin-right: 0;
         padding: 56px 0 64px;
+    }
+
+    /* The stacked name sits under the portrait here, so the underline would be hidden */
+    .js .cover-seven {
+        display: none;
     }
 }
 

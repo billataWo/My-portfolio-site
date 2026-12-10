@@ -25,6 +25,60 @@
         });
     }
 
+    /* Cover intro: start only once the portrait is decoded, so it never pops in mid-animation */
+    var cover = document.querySelector('.cover');
+    var coverImg = cover && cover.querySelector('.cover-portrait img');
+
+    if (cover) {
+        var started = false;
+        var startIntro = function () {
+            if (started) return;
+            started = true;
+            requestAnimationFrame(function () { cover.classList.add('is-ready'); });
+        };
+
+        if (coverImg && coverImg.decode) {
+            coverImg.decode().then(startIntro, startIntro);
+        } else {
+            startIntro();
+        }
+        // On a slow connection, play the intro anyway rather than keep the cover empty
+        setTimeout(startIntro, 2500);
+    }
+
+    /* Underline shaped like a 7, sized to the name ------------------------- */
+    var seven = document.querySelector('.cover-seven');
+
+    function drawSeven() {
+        var name = seven.parentNode;
+        var size = parseFloat(getComputedStyle(name).fontSize);
+        var w = name.clientWidth;
+        var stroke = Math.max(3, size * 0.022);
+        var tail = size * 0.9;          // how far the tail drops
+        var slant = tail * 0.3;         // how far it leans back, like the stem of a 7
+        var h = tail + stroke;
+        var start = size * 0.04;        // the name is pulled left by 0.04em; start under the B itself
+        var path = seven.querySelector('path');
+
+        seven.setAttribute('width', w);
+        seven.setAttribute('height', h);
+        seven.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+        path.setAttribute('stroke-width', stroke.toFixed(1));
+        path.setAttribute('d',
+            'M' + start + ' ' + (stroke / 2) +
+            ' H' + (w - stroke / 2) +
+            ' L' + (w - stroke / 2 - slant) + ' ' + h);
+    }
+
+    if (seven) {
+        drawSeven();
+        if ('ResizeObserver' in window) {
+            new ResizeObserver(drawSeven).observe(seven.parentNode);
+        } else {
+            window.addEventListener('resize', drawSeven);
+        }
+    }
+
     /* Local time in Addis Ababa ------------------------------------------ */
     var clock = document.getElementById('addisTime');
 
