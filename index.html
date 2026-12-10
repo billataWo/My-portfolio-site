@@ -112,8 +112,8 @@
                     <p class="cover-title">I build web and mobile apps for local needs in Addis Ababa</p>
                     <p class="cover-lead">
                         React and Flutter developer, Computer Science graduate of HiLCoE School of Technology.
-                        Recent work includes a freelancing marketplace, a clinic management system and a
-                        local delivery platform.
+                        Recent work includes a freelancing marketplace, an e&#8209;learning platform with
+                        face-recognition attendance and a clinic management system.
                     </p>
                     <div class="cover-actions">
                         <a href="#projects" class="btn btn-primary">
@@ -135,24 +135,24 @@
                             </a>
                         </li>
                         <li>
-                            <a href="#work-hmis">
+                            <a href="#work-lms">
                                 <span class="cl-no">02</span>
+                                <span class="cl-name">E-learning platform</span>
+                                <span class="cl-desc">Face-recognition attendance</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#work-hmis">
+                                <span class="cl-no">03</span>
                                 <span class="cl-name">HMIS</span>
                                 <span class="cl-desc">Clinic management for private clinics</span>
                             </a>
                         </li>
                         <li>
                             <a href="#work-delivery">
-                                <span class="cl-no">03</span>
+                                <span class="cl-no">04</span>
                                 <span class="cl-name">On-demand delivery</span>
                                 <span class="cl-desc">Apps for customers, riders and shops</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#work-telebirr">
-                                <span class="cl-no">04</span>
-                                <span class="cl-name">Payment verifier</span>
-                                <span class="cl-desc">Checks for telebirr payments</span>
                             </a>
                         </li>
                     </ol>
@@ -175,7 +175,7 @@
 
                 <div class="about-text reveal">
                     <p>
-                        I studied Computer Science at HiLCoE School of Technology and graduated in 2025.
+                        I studied Computer Science at HiLCoE School of Technology and graduated in 2026.
                         On the web I work with React and Next.js, using hooks, Context and Redux for state.
                         On mobile I build with Flutter, Dart and Firebase.
                     </p>
@@ -196,7 +196,7 @@
                     </div>
                     <div class="fact">
                         <dt>Graduated</dt>
-                        <dd class="mono">2025</dd>
+                        <dd class="mono">2026</dd>
                     </div>
                     <div class="fact">
                         <dt>Focus</dt>
@@ -215,7 +215,7 @@
                     </div>
                     <div class="stat">
                         <dt>Featured projects</dt>
-                        <dd><span class="stat-number" data-target="5">5</span></dd>
+                        <dd><span class="stat-number" data-target="6">6</span></dd>
                     </div>
                 </dl>
             </div>
@@ -249,6 +249,13 @@
                         <dt>Backend and data</dt>
                         <dd class="tags">
                             <span class="tag">Firebase</span><span class="tag">Node.js</span><span class="tag">NestJS</span><span class="tag">REST APIs</span><span class="tag">PostgreSQL</span><span class="tag">MySQL</span><span class="tag">MongoDB</span>
+                        </dd>
+                    </div>
+                    <div class="skill-row">
+                        <span class="skill-count" aria-hidden="true">04</span>
+                        <dt>Video and computer vision</dt>
+                        <dd class="tags">
+                            <span class="tag">LiveKit</span><span class="tag">Face detection</span><span class="tag">Face recognition</span><span class="tag">Python</span>
                         </dd>
                     </div>
                     <div class="skill-row">
@@ -360,23 +367,57 @@
                     </div>
                 </article>
 
+                <article class="feature reveal" id="work-lms">
+                    <div class="feature-plate feature-plate--shot plate-lms">
+                        <img src="Images/lms.webp" alt="Landing page of the Intelligent E-Learning Platform" width="1200" height="596" loading="lazy" decoding="async">
+                    </div>
+
+                    <div class="feature-body">
+                        <p class="kicker"><span class="kicker-no">02</span> Web app · Team senior project</p>
+                        <h3>Intelligent E-Learning Platform</h3>
+                        <p>
+                            Live online classes with automated face recognition–based attendance monitoring, so a camera
+                            left off or someone else sitting in no longer counts as present. Teachers follow attendance
+                            live and get reports after each class.
+                        </p>
+                        <p class="project-role">My part: face detection and recognition, the virtual classroom on LiveKit, and attendance monitoring.</p>
+                        <p class="tags">
+                            <span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Python</span><span class="tag">LiveKit</span><span class="tag">face-api.js</span><span class="tag">Prisma</span>
+                        </p>
+                        <p class="project-links">
+                            <a class="text-link" href="https://lms-omega-orcin.vercel.app/" target="_blank" rel="noopener noreferrer">
+                                Live site
+                                <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                            </a>
+                            <a class="text-link" href="https://github.com/Yabsira21/lms" target="_blank" rel="noopener noreferrer">
+                                GitHub
+                                <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                            </a>
+                        </p>
+                    </div>
+                </article>
+
+                <article class="feature reveal" id="work-hmis">
+                    <div class="feature-plate feature-plate--shot plate-hmis">
+                        <img src="Images/hmis.webp" alt="HMIS landing page with the outpatient queue: patients in consultation, at the lab and at the cashier" width="1200" height="583" loading="lazy" decoding="async">
+                    </div>
+
+                    <div class="feature-body">
+                        <p class="kicker"><span class="kicker-no">03</span> Web app · Private repo</p>
+                        <h3>HMIS</h3>
+                        <p>
+                            Multi-tenant clinic management system for Ethiopian private clinics: queue, consultation, lab,
+                            pharmacy and billing in one place. A Next.js web app on a NestJS API and PostgreSQL.
+                        </p>
+                        <p class="tags">
+                            <span class="tag">Next.js</span><span class="tag">NestJS</span><span class="tag">TypeScript</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span>
+                        </p>
+                    </div>
+                </article>
+
                 <ol class="project-list">
-                    <li class="project reveal" id="work-hmis">
-                        <span class="project-no">02</span>
-                        <div class="project-name">
-                            <h3>HMIS</h3>
-                            <p>Clinic management system</p>
-                        </div>
-                        <div class="project-body">
-                            <p>Multi-tenant clinic management system for Ethiopian private clinics, with a Next.js web app on a NestJS API and PostgreSQL.</p>
-                            <p class="tags">
-                                <span class="tag">Next.js</span><span class="tag">NestJS</span><span class="tag">TypeScript</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span>
-                            </p>
-                            <p class="project-meta"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Private repo</p>
-                        </div>
-                    </li>
                     <li class="project reveal" id="work-delivery">
-                        <span class="project-no">03</span>
+                        <span class="project-no">04</span>
                         <div class="project-name">
                             <h3>On-demand delivery</h3>
                             <p>Local commerce platform</p>
@@ -390,7 +431,7 @@
                         </div>
                     </li>
                     <li class="project reveal" id="work-telebirr">
-                        <span class="project-no">04</span>
+                        <span class="project-no">05</span>
                         <div class="project-name">
                             <h3>Payment verifier</h3>
                             <p>telebirr payments</p>
@@ -400,24 +441,29 @@
                             <p class="project-meta"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Private repo</p>
                         </div>
                     </li>
-                    <li class="project reveal" id="work-portfolio">
-                        <span class="project-no">05</span>
-                        <div class="project-name">
-                            <h3>This portfolio</h3>
-                            <p>Personal website</p>
-                        </div>
-                        <div class="project-body">
-                            <p>Hand-written HTML, CSS and JavaScript with light and dark themes, no framework and no build step.</p>
-                            <p class="tags">
-                                <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
-                            </p>
-                            <a class="project-meta text-link" href="https://github.com/billataWo/My-portfolio-site" target="_blank" rel="noopener noreferrer">
-                                GitHub
-                                <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
-                            </a>
-                        </div>
-                    </li>
                 </ol>
+
+                <article class="feature reveal" id="work-portfolio">
+                    <div class="feature-plate feature-plate--shot plate-portfolio">
+                        <img src="Images/portfolio-hero.webp" alt="The cover of this portfolio: the name in large red type with the portrait in front of it" width="1200" height="666" loading="lazy" decoding="async">
+                    </div>
+
+                    <div class="feature-body">
+                        <p class="kicker"><span class="kicker-no">06</span> Website · Public repo</p>
+                        <h3>This portfolio</h3>
+                        <p>
+                            Hand-written HTML, CSS and JavaScript with light and dark themes, no framework and no build
+                            step. The cover is set like a magazine, with the name behind the portrait.
+                        </p>
+                        <p class="tags">
+                            <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+                        </p>
+                        <a class="text-link" href="https://github.com/billataWo/My-portfolio-site" target="_blank" rel="noopener noreferrer">
+                            View code on GitHub
+                            <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                        </a>
+                    </div>
+                </article>
             </div>
         </section>
 
@@ -490,7 +536,7 @@
     <footer class="footer">
         <div class="container footer-inner">
             <p>&copy; <span id="year">2026</span> Bilata Wodisha · Addis Ababa</p>
-            <p class="footer-colophon">Set in Fraunces, Instrument Sans and JetBrains Mono</p>
+            <!-- <p class="footer-colophon">Set in Fraunces, Instrument Sans and JetBrains Mono</p> -->
             <div class="footer-links">
                 <a href="https://github.com/billataWo" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                     <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>

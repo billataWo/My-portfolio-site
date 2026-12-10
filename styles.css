@@ -434,7 +434,8 @@ textarea {
    -------------------------------------------------------------------------- */
 
 .cover {
-    --name-size: clamp(64px, min(15vw, 34svh), 260px);
+    /* Capped so the name never runs wider than the 1280px container */
+    --name-size: clamp(64px, min(15vw, 34svh), 224px);
 
     display: flex;
     min-height: calc(100svh - var(--nav-h));
@@ -853,9 +854,55 @@ textarea {
     transform: rotate(-4deg);
 }
 
+.feature + .feature,
+.project-list + .feature {
+    margin-top: 96px;
+}
+
+/* A screenshot of the real product, large, sliding in from the bottom-right corner
+   of a plate in its own color. Nothing is cropped: the plate takes the screenshot's height. */
+.feature-plate.feature-plate--shot {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: auto;
+    padding: 48px 0 0 48px;
+}
+
+.feature-plate--shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    border-left: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: var(--r-card) 0 0 0;
+    box-shadow: -16px -8px 48px rgba(0, 0, 0, 0.28);
+}
+
+.plate-lms {
+    background: #3a2a22;
+}
+
+.plate-hmis {
+    background: #0e3536;
+}
+
+.plate-portfolio {
+    background: #5c2417;
+}
+
 .feature-body {
     grid-column: 3;
     padding: 32px 0 32px 16px;
+}
+
+.feature-body p.project-role:not(.tags) {
+    margin-top: 16px;
+    color: var(--text);
+}
+
+.feature-body .project-links .text-link {
+    margin-top: 12px;
 }
 
 .kicker {
@@ -1191,6 +1238,21 @@ a.project-meta {
     gap: 4px;
     color: var(--accent-ink);
 }
+
+.project-role {
+    max-width: 34rem;
+    margin-top: 12px;
+    font-size: 15px;
+    line-height: 24px;
+    color: var(--text);
+}
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 24px;
+}
+
 
 /* Contact */
 .contact-info {
@@ -1733,6 +1795,15 @@ a.project-meta {
 
     .project-list {
         margin-top: 72px;
+    }
+
+    .feature + .feature,
+    .project-list + .feature {
+        margin-top: 72px;
+    }
+
+    .feature-plate.feature-plate--shot {
+        padding: 32px 0 0 24px;
     }
 
     .project {
